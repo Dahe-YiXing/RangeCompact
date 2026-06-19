@@ -13,6 +13,7 @@ remote_logs/
 *.pth
 *.ckpt
 *.bundle
+*.tar.gz
 
 # python
 __pycache__/
