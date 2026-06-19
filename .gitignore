@@ -1,0 +1,24 @@
+# data and outputs
+data/
+datasets/
+outputs/
+outputs*/
+checkpoints/
+remote_results/
+remote_logs/
+
+# large artifacts
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.bundle
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# env / logs
+.env
+*.log
