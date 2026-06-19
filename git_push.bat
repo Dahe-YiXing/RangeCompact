@@ -46,11 +46,16 @@ if errorlevel 1 (
 
 echo.
 echo Pulling with rebase...
-git -c safe.directory="%SAFE_DIR%" pull --rebase origin main
-if errorlevel 1 (
-    echo.
-    echo Pull rebase failed. You may need to resolve conflicts manually.
-    exit /b 1
+git -c safe.directory="%SAFE_DIR%" ls-remote --exit-code --heads origin main >nul 2>nul
+if %errorlevel%==0 (
+    git -c safe.directory="%SAFE_DIR%" pull --rebase origin main
+    if errorlevel 1 (
+        echo.
+        echo Pull rebase failed. You may need to resolve conflicts manually.
+        exit /b 1
+    )
+) else (
+    echo Remote main does not exist yet. Skipping pull.
 )
 
 echo.
